@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- The tool in the Orders menu. -->
+  <NSH_ToolLabel>No swimming</NSH_ToolLabel>
+  <NSH_ToolDesc>Click a lake, river, or other body of water to stop pawns swimming there for recreation. Click it again to allow swimming. This affects all connected water of the same kind.\n\nHold Shift to affect only the kind of terrain you click, such as just the marsh beside a lake.\n\nHold Ctrl to allow swimming only in the water you click and disallow it everywhere else. Do it again to allow swimming everywhere.\n\nWhile this tool is in use, water where swimming is disallowed is shown in red, and water where it's allowed is shown in blue. Pawns can still fish, haul, and walk through water where swimming is disallowed.</NSH_ToolDesc>
+
+  <!-- Shown when the player clicks something that isn't water. -->
+  <NSH_MustClickWater>Must click on water.</NSH_MustClickWater>
+
+  <!-- Shown beside the cursor: what a click would do. -->
+  <NSH_CursorDisallow>Disallow swimming</NSH_CursorDisallow>
+  <NSH_CursorAllow>Allow swimming</NSH_CursorAllow>
+  <!-- The same, while holding Ctrl. -->
+  <NSH_CursorAllowOnlyHere>Allow swimming only here</NSH_CursorAllowOnlyHere>
+  <NSH_CursorAllowEverywhere>Allow swimming everywhere</NSH_CursorAllowEverywhere>
+  <!-- While holding Shift. {0} is one of the texts above, and {1} is the terrain, such as "marsh". -->
+  <NSH_CursorThisTerrainOnly>{0} ({1} only)</NSH_CursorThisTerrainOnly>
+
+</LanguageData>

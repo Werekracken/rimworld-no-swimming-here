@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- Swap Odyssey's swimming recreation for a subclass that leaves out disallowed water. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/JoyGiverDef[defName="GoSwimming"]/giverClass</xpath>
+    <value>
+      <giverClass>NoSwimmingHere.JoyGiver_GoSwimmingWhereAllowed</giverClass>
+    </value>
+  </Operation>
+
+</Patch>
