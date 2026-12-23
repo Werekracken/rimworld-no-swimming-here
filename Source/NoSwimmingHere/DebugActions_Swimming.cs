@@ -2,6 +2,7 @@ using LudeonTK;
 using RimWorld;
 using Verse;
 using Verse.AI;
+using Verse.Sound;
 
 namespace NoSwimmingHere
 {
@@ -52,6 +53,7 @@ namespace NoSwimmingHere
             }
             job.ignoreJoyTimeAssignment = true;
             pawn.jobs.StartJob(job, JobCondition.InterruptForced);
+            SoundDefOf.ColonistOrdered.PlayOneShotOnCamera();
         }
 
         private static Job FindSwim(Pawn pawn)
