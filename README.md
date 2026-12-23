@@ -48,7 +48,7 @@ All player-facing text can be translated, and translations are welcome. The [TRA
 
 ## AI disclosure
 
-No Swimming Here was built with agentic AI coding (Claude Code), directed by a software engineer. The AI wrote much of the code and documentation under that direction. The mod contains no AI-generated art or audio: its pictures are RimWorld's own.
+No Swimming Here was built with agentic AI coding (Claude Code) by a software engineer. I set the design and requirements, steered the work in small, reviewed steps, rejected what didn't fit, and playtested and tuned every change in-game. The AI wrote much of the code and documentation under that direction. The mod contains no AI-generated art or audio: its images are RimWorld's own art.
 
 ## Layout
 
