@@ -6,8 +6,8 @@
   Builds Publish/NoSwimmingHere in the repo: a folder of links to the mod's own files (About,
   1.7, Languages, Patches, and LICENSE). Then points RimWorld's Mods/NoSwimmingHere at it.
 
-  Because they're links, builds and edits show up in the game straight away. And because the
-  folder holds nothing else, RimWorld's Workshop uploader (which uploads everything in the mod's
+  Because they're links, the game sees new builds and edits the next time it starts. And because
+  the folder holds nothing else, RimWorld's Workshop uploader (which uploads everything in the mod's
   folder) can't pick up .git, Source/obj (which has local file paths), Tests, or Tools.
 
   Safe to run again at any time, for example after adding a new top-level mod folder.

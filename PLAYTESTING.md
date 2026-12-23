@@ -18,7 +18,7 @@ This compiles the C# code to `1.7\Assemblies\NoSwimmingHere.dll`. RimWorld loads
 
 ## 2. Link the mod into RimWorld's Mods folder (once)
 
-RimWorld finds local mods in its `Mods` folder. Rather than copying files after every build, link them, so builds and edits show up in RimWorld straight away. It doesn't need administrator rights. From the repository folder:
+RimWorld finds local mods in its `Mods` folder. Rather than copying files after every build, link them, so RimWorld always sees the latest files the next time it starts. Changes to C# code still need a build first. It doesn't need administrator rights. From the repository folder:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File ./Tools/LinkMod.ps1
@@ -75,7 +75,7 @@ Watch for red errors in the log while you go through these.
 ## Iterating
 
 1. Close RimWorld. Code and XML are only read at startup.
-2. Rebuild: `dotnet build Source\NoSwimmingHere -c Release`.
+2. Rebuild: `dotnet build Source\NoSwimmingHere -c Release`. Without this, changes to text and XML show up in the game, but changes to C# code don't.
 3. Start RimWorld again. The links mean it picks up the new build automatically.
 
 Tip: make a save beside the water and name it `autostart`. With Development mode on, RimWorld loads it straight away at launch.

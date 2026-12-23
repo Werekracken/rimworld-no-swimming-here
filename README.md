@@ -12,15 +12,17 @@ A RimWorld 1.7 mod that lets you choose where pawns swim for recreation. Pick th
 - **One click, the whole body.** The tool covers all connected water of the same kind, however big. The text beside the cursor says what a click would do: **Disallow swimming** or **Allow swimming**.
 - **Hold Shift for just one kind of terrain.** Shift-clicking a marsh beside a lake covers the marsh and leaves the lake alone.
 - **Hold Ctrl to swim only here.** Ctrl-clicking allows swimming in that body and disallows it in all other water on the map, including water you haven't discovered yet. That's quicker than clicking lots of tiny pools. To allow more places, click them as usual. Ctrl-click the only allowed body to allow swimming everywhere again.
-- **See it while you use it.** While the tool is in use, water where swimming is disallowed is tinted red, and all other water is tinted blue. Even a one-cell pool can be part of a swim if there's more water within about 3 cells, because colonists hop between pools.
-- **Colonists go elsewhere.** A colonist who wants a swim goes to the closest water where it's allowed. If there isn't any, they pick other recreation.
-- **Deep water is still too deep.** RimWorld doesn't normally let colonists swim in deep water, and this mod doesn't change that, even where deep water is marked as allowed (blue). The marks only matter there if another mod makes deep water passable.
-- **Only swimming for recreation changes.** Fishing, hauling, building, and walking through the water work as normal, and so do animals. A colonist on the way to a swim may wade through disallowed water, and RimWorld shows them swimming while they do.
-- **Anyone already swimming there gets out.** When you disallow swimming, pawns who are swimming in that water, or are on their way there, stop and find something else to do. They keep the recreation they've gained.
+- **See it while you use it.** While the tool is in use, water where swimming is disallowed is tinted red, and all other water is tinted blue. Even a one-cell pool can be part of a swim if there's more water within about 3 cells, because pawns hop between pools.
+- **Pawns go elsewhere.** A pawn who wants a swim goes to the closest water where it's allowed. If there isn't any, they pick other recreation.
+- **Deep water is still too deep.** RimWorld doesn't normally let pawns swim in deep water, and this mod doesn't change that, even where deep water is marked as allowed (blue). Allowing or disallowing it only matters if another mod makes deep water passable.
+- **Only swimming for recreation changes.** Fishing, hauling, building, and walking through the water work as normal, and so do animals. A pawn on the way to a swim may wade through disallowed water, and RimWorld shows them swimming while they do.
+- **Anyone already swimming in an area you disallow gets out.** When you disallow swimming, pawns who are swimming in that water, or are on their way there, stop and find something else to do. They keep the recreation they've gained.
 - **It applies to everyone on the map** who swims for recreation: colonists, slaves, and guests from the Hospitality mod. RimWorld's own visitors don't swim for recreation.
 - **It's saved with each map.**
 
 ### What counts as one body of water
+
+From here on, "marked" water is water where swimming is disallowed.
 
 The tool groups water the way Odyssey does:
 
@@ -39,7 +41,7 @@ Bridged and frozen water still belongs to its body. A marked cell stays marked i
 
 - **No Harmony needed.** The mod swaps Odyssey's swimming recreation for its own version. On a map where nothing is marked, Odyssey's own code runs unchanged.
 - **Hospitality:** its guests choose recreation the same way colonists do, so they stay out of disallowed water too.
-- **Mods that change where colonists swim**, such as Don't Swim in Marsh: designed to work together, because Odyssey's own route planner still runs first and their changes to it count. This hasn't been tested in-game.
+- **Mods that change where pawns swim**, such as Don't Swim in Marsh: designed to work together, because Odyssey's own route planner still runs first and their changes to it count. This hasn't been tested in-game.
 - **Mods that replace the swimming recreation itself:** only the last one loaded takes effect. If that isn't this mod, it logs a warning. Load No Swimming Here after the other mod.
 - **Water from other mods:** works for any terrain RimWorld treats as water.
 - **Existing saves:** safe to add. If you remove it, RimWorld logs errors for each map the first time you load the save, then carries on without it.
@@ -79,13 +81,13 @@ Tests/NoSwimmingHere.Tests/      Unit and integration tests (not part of the mod
 Tools/LinkMod.ps1                Links the mod into RimWorld's Mods folder, publishable files only
 Tools/Check.ps1                  Runs every check: formatting, analyzers, build, tests
 .github/workflows/ci.yml         The same checks on pull requests, minus the mod build
-.github/workflows/actions.lock    Pins each GitHub Action to a commit (update with gh actions-lock)
+.github/workflows/actions.lock   Pins each GitHub Action to a commit (update with gh actions-lock)
 .github/workflows/actions-lock.yml  Checks that actions.lock is up to date
 ```
 
-## How colonists are kept out
+## How pawns are kept out
 
-Odyssey picks a swim in three steps: find the closest region (a chunk of the map) with water, pick a random cell there, then plan 12 more stops nearby. Rejecting a finished swim that strays into marked water would be simpler, but then colonists would stop swimming altogether whenever the closest water is marked. So `JoyGiver_GoSwimmingWhereAllowed` leaves marked water out of each step:
+Odyssey picks a swim in three steps: find the closest region (a chunk of the map) with water, pick a random cell there, then plan 12 more stops nearby. Rejecting a finished swim that strays into marked water would be simpler, but then pawns would stop swimming altogether whenever the closest water is marked. So `JoyGiver_GoSwimmingWhereAllowed` leaves marked water out of each step:
 
 1. Regions are searched from the closest outwards, and one counts only if a whole swim fits in its allowed water.
 2. The swim starts at a random allowed cell.
@@ -104,10 +106,10 @@ powershell -ExecutionPolicy Bypass -File ./Tools/Check.ps1
 It checks formatting and code style (`.editorconfig`), runs .NET's analyzers with warnings treated as errors, builds the mod, and runs the tests. `powershell -ExecutionPolicy Bypass -File ./Tools/Check.ps1 -Fix` applies formatting fixes. The tests cover:
 
 - **The route planner:** swims never enter marked water, get out of dead ends, and give up in water that's too small.
-- **The mod's XML and text:** every file is valid, every text key the code uses exists in English, and translations use only keys and arguments that English has.
-- **RimWorld itself** (integration tests): what the mod relies on that the compiler can't check, such as the rules of Odyssey's own swimming search, the XML the mod patches, how water is grouped, and the pictures it borrows. Run the checks after every RimWorld update. These read the installed RimWorld, so they're skipped where RimWorld isn't installed. Set `RIMWORLD_DIR` if it isn't in the default Steam folder.
+- **The mod's XML and text:** every file is valid, every text key the code uses exists in English, translations use only keys and arguments that English has, the mod list and the Workshop page open with the same words, and the preview is a GIF that Steam accepts.
+- **RimWorld itself** (integration tests): what the mod relies on that the compiler can't check, such as the rules of Odyssey's own swimming search, the XML the mod patches, how water is grouped, that only deep water is impassable, and the pictures it borrows. Run the checks after every RimWorld update. These read the installed RimWorld, so they're skipped where RimWorld isn't installed. Set `RIMWORLD_DIR` if it isn't in the default Steam folder.
 
-Everything except the integration tests needs only the .NET SDK: those are the unit tests. The tool, the highlight, saving, and what colonists really do can only be checked in-game, with the checklist in [PLAYTESTING.md](PLAYTESTING.md).
+Everything except the integration tests needs only the .NET SDK: those are the unit tests. The tool, the highlight, saving, and what pawns really do can only be checked in-game, with the checklist in [PLAYTESTING.md](PLAYTESTING.md).
 
 GitHub CI runs the same checks on every pull request, except building the mod itself: that needs RimWorld's own files, which can't be put on GitHub.
 
