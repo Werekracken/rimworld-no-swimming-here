@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- Add the No swimming tool to the end of the Orders menu. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/DesignationCategoryDef[defName="Orders"]/specialDesignatorClasses</xpath>
+    <value>
+      <li>NoSwimmingHere.Designator_NoSwimming</li>
+    </value>
+  </Operation>
+
+</Patch>

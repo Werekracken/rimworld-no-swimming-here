@@ -1,0 +1,123 @@
+# No Swimming Here
+
+A RimWorld 1.7 mod that lets you choose where colonists swim for recreation. Pick the **No swimming** tool in the Orders menu and click any body of water: the whole lake, river, ocean, marsh, or hot spring is off limits for swimming. Click it again to allow it.
+
+## Requirements
+
+- RimWorld 1.7
+- Odyssey DLC (it provides swimming)
+
+## How it works
+
+- **One click, the whole body.** The tool covers all connected water of the same kind, however big. The text beside the cursor says what a click would do: **Disallow swimming** or **Allow swimming**.
+- **Hold Shift for just one kind of terrain.** Shift-clicking a marsh beside a lake covers the marsh and leaves the lake alone.
+- **See it while you use it.** Water where swimming is disallowed is tinted red while the tool is in use.
+- **Colonists go elsewhere.** A colonist who wants a swim goes to the closest water where it's allowed. If there isn't any, they pick other recreation.
+- **Only swimming for recreation changes.** Fishing, hauling, building, and walking through the water work as normal, and so do animals. A colonist on the way to a swim may wade through disallowed water, and RimWorld shows them swimming while they do.
+- **Anyone already swimming there gets out.** When you disallow swimming, pawns who are swimming in that water, or are on their way there, stop and find something else to do. They keep the recreation they've gained.
+- **It applies to everyone on the map** who swims for recreation, including guests.
+- **It's saved with each map.**
+
+### What counts as one body of water
+
+The tool groups water the way Odyssey does:
+
+| Kind | Terrain | Notes |
+|---|---|---|
+| Fresh | Lakes, rivers, and marsh | If they touch, they're one body. Use Shift to tell them apart. |
+| Salt | Ocean | Separate from a river that runs into it. |
+| Other | Hot springs, toxic water | |
+| No kind | Floodwater, and water from some mods | Connected water without a kind forms its own body. |
+
+Cells that only touch at a corner aren't connected.
+
+Bridged and frozen water still belongs to its body. A marked cell stays marked if it dries up, so the setting is still there if the water comes back. Water that appears later isn't marked: click it to add it. Because it isn't marked, that click disallows swimming in the whole body again, and doesn't undo anything.
+
+## Compatibility
+
+- **No Harmony needed.** The mod swaps Odyssey's swimming recreation for its own version. On a map where nothing is marked, Odyssey's own code runs unchanged.
+- **Mods that change where colonists swim**, such as Don't Swim in Marsh: designed to work together, because Odyssey's own route planner still runs first and their changes to it count. This hasn't been tested in-game.
+- **Mods that replace the swimming recreation itself:** only the last one loaded takes effect. If that isn't this mod, it logs a warning. Load No Swimming Here after the other mod.
+- **Water from other mods:** works for any terrain RimWorld treats as water.
+- **Existing saves:** safe to add. If you remove it, RimWorld logs errors for each map the first time you load the save, then carries on without it.
+
+## Translations
+
+All player-facing text can be translated, and translations are welcome. The [TRANSLATING.md](TRANSLATING.md) guide explains how.
+
+## AI disclosure
+
+No Swimming Here was built with agentic AI coding (Claude Code), directed by a software engineer. The AI wrote much of the code and documentation under that direction. The mod contains no AI-generated art or audio: its pictures are RimWorld's own.
+
+## Layout
+
+```
+About/About.xml                  Mod metadata
+CHANGELOG.md                     What changed in each release
+PLAYTESTING.md                   How to build the mod and test it in RimWorld
+TRANSLATING.md                   How to translate the mod
+Workshop/Description.bbcode      The Steam Workshop page text (Steam's BBCode)
+LICENSE                          MIT
+1.7/Assemblies/                  Build output (not committed)
+Patches/                         Adds the tool to the Orders menu, and swaps in the swimming recreation
+Languages/English/Keyed/         All player-facing text
+Source/NoSwimmingHere/           C# project
+  Designator_NoSwimming.cs       The tool: clicking, cursor text, icon
+  WaterFinder.cs                 Finds the whole body of water at a cell
+  NoSwimMap.cs                   Remembers the marked cells of a map, and saves them
+  NoSwimHighlight.cs             The red tint
+  JoyGiver_GoSwimmingWhereAllowed.cs  Odyssey's swimming recreation, minus marked water
+  SwimRoutePlanner.cs            Plans a swim around marked water (no RimWorld code)
+  Swimmers.cs                    Stops pawns who are already swimming
+  Startup.cs                     Pictures, and a warning if another mod takes over swimming
+Tests/NoSwimmingHere.Tests/      Unit and integration tests (not part of the mod)
+Tools/LinkMod.ps1                Links the mod into RimWorld's Mods folder, publishable files only
+Tools/Check.ps1                  Runs every check: formatting, analyzers, build, tests
+.github/workflows/ci.yml         The same checks on pull requests, minus the mod build
+.github/workflows/actions.lock    Pins each GitHub Action to a commit (update with gh actions-lock)
+.github/workflows/actions-lock.yml  Checks that actions.lock is up to date
+```
+
+## How colonists are kept out
+
+Odyssey picks a swim in three steps: find the closest region (a chunk of the map) with water, pick a random cell there, then plan 12 more stops nearby. Rejecting a finished swim that strays into marked water would be simpler, but then colonists would stop swimming altogether whenever the closest water is marked. So `JoyGiver_GoSwimmingWhereAllowed` leaves marked water out of each step:
+
+1. Regions are searched from the closest outwards, and one counts only if a whole swim fits in its allowed water.
+2. The swim starts at a random allowed cell.
+3. Odyssey's own planner runs first. If its swim strays into marked water, such as at a river mouth, `SwimRoutePlanner` plans one that doesn't.
+
+## Building and testing
+
+See [PLAYTESTING.md](PLAYTESTING.md) for building the mod and testing it in RimWorld.
+
+Before committing, run every check from the repo folder:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File ./Tools/Check.ps1
+```
+
+It checks formatting and code style (`.editorconfig`), runs .NET's analyzers with warnings treated as errors, builds the mod, and runs the tests. `powershell -ExecutionPolicy Bypass -File ./Tools/Check.ps1 -Fix` applies formatting fixes. The tests cover:
+
+- **The route planner:** swims never enter marked water, get out of dead ends, and give up in water that's too small.
+- **The mod's XML and text:** every file is valid, every text key the code uses exists in English, and translations use only keys and arguments that English has.
+- **RimWorld itself** (integration tests): what the mod relies on that the compiler can't check, such as the rules of Odyssey's own swimming search, the XML the mod patches, how water is grouped, and the pictures it borrows. Run the checks after every RimWorld update. These read the installed RimWorld, so they're skipped where RimWorld isn't installed. Set `RIMWORLD_DIR` if it isn't in the default Steam folder.
+
+Everything except the integration tests needs only the .NET SDK: those are the unit tests. The tool, the highlight, saving, and what colonists really do can only be checked in-game, with the checklist in [PLAYTESTING.md](PLAYTESTING.md).
+
+GitHub CI runs the same checks on every pull request, except building the mod itself: that needs RimWorld's own files, which can't be put on GitHub.
+
+## Publishing
+
+The published mod is `About/`, `1.7/`, `Languages/`, `Patches/`, and `LICENSE`. RimWorld's Workshop uploader uploads everything in the mod's folder, so upload from the folder that `Tools/LinkMod.ps1` sets up (see [PLAYTESTING.md](PLAYTESTING.md)), which holds only those. Never upload the whole repository: when you build, `Source/NoSwimmingHere/obj/` holds build metadata with local file paths.
+
+Before the first upload, add a preview image as `About/Preview.png`. There isn't one yet.
+
+The first upload writes `About/PublishedFileId.txt`. Commit it: it ties future uploads to the same Workshop page.
+
+RimWorld uploads the preview, but not the page text. On the Workshop page, paste `Workshop/Description.bbcode` into the description. Update it whenever the README changes, so they stay in step.
+
+For each release, bump `<modVersion>` in `About/About.xml` and add the release's notes to [CHANGELOG.md](CHANGELOG.md). RimWorld's uploader only sends an automatic change note, so after uploading, replace it with the release's notes on the Workshop page's **Change Notes** tab.
+
+## License
+
+[MIT](LICENSE).
