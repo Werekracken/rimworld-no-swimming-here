@@ -8,7 +8,8 @@ namespace NoSwimmingHere.Tests
     /// Checks every translation under Languages/ against English, the source language.
     /// A translation may be incomplete: RimWorld shows English for any missing text, so missing
     /// keys aren't failures. These catch what would show up broken in the game instead: keys
-    /// that no longer exist (renamed or misspelled) and arguments the game can't fill in. With no translations yet, they pass trivially.
+    /// that no longer exist (renamed or misspelled) and arguments the game can't fill in. With no
+    /// translations yet, they pass trivially.
     /// </summary>
     public class TranslationTests
     {

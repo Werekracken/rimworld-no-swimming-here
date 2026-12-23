@@ -10,9 +10,9 @@ using Xunit;
 namespace NoSwimmingHere.Tests
 {
     /// <summary>
-    /// Integration tests: they check what the mod assumes about RimWorld and Odyssey that the C# compiler can't check:
-    /// the swimming search it stands in for, the XML it patches, how the game groups water, and
-    /// the pictures it loads. Run these after every game update.
+    /// Integration tests: they check what the mod assumes about RimWorld and Odyssey that the C#
+    /// compiler can't check: the swimming search it stands in for, the XML it patches, how the game
+    /// groups water, and the pictures it loads. Run these after every game update.
     ///
     /// They read the installed game's files without running it. Where RimWorld isn't installed
     /// (such as GitHub CI) they're skipped. Set RIMWORLD_DIR if it's installed somewhere other
@@ -96,17 +96,23 @@ namespace NoSwimmingHere.Tests
         [InlineData("ToxicWaterShallow", "Other")]
         public void The_game_groups_water_the_way_the_README_says(string terrain, string waterBodyType)
         {
-            var terrains = GameDefFiles()
-                .Where(file => file.Contains("TerrainDefs", StringComparison.Ordinal))
-                .SelectMany(file => XDocument.Load(file).Root.Elements("TerrainDef"))
-                .ToList();
+            Assert.Equal(waterBodyType, TerrainValue(terrain, "waterBodyType"));
+        }
 
-            var def = terrains.Single(t => t.Element("defName")?.Value == terrain);
-            while (def.Element("waterBodyType") == null)
-            {
-                def = terrains.Single(t => t.Attribute("Name")?.Value == def.Attribute("ParentName").Value);
-            }
-            Assert.Equal(waterBodyType, def.Element("waterBodyType").Value);
+        /// <summary>
+        /// The README and the Workshop page say colonists can't swim in deep water, and can in the
+        /// rest. It follows from this, because the swimming search needs cells that can be stood on.
+        /// </summary>
+        [RimWorldTheory]
+        [InlineData("WaterDeep", true)]
+        [InlineData("WaterOceanDeep", true)]
+        [InlineData("WaterMovingChestDeep", false)]
+        [InlineData("WaterShallow", false)]
+        [InlineData("Marsh", false)]
+        [InlineData("HotSpring", false)]
+        public void Only_deep_water_is_impassable(string terrain, bool impassable)
+        {
+            Assert.Equal(impassable, TerrainValue(terrain, "passability") == "Impassable");
         }
 
         [RimWorldFact]
@@ -153,6 +159,22 @@ namespace NoSwimmingHere.Tests
 
             var unknown = ModText.Translations().Where(lang => !known.Contains(lang)).ToList();
             Assert.True(unknown.Count == 0, "RimWorld won't recognize: " + string.Join(", ", unknown));
+        }
+
+        /// <summary>A value from a terrain's XML, or from the closest parent that has it. Null if none does.</summary>
+        private static string TerrainValue(string terrain, string element)
+        {
+            var terrains = GameDefFiles()
+                .Where(file => file.Contains("TerrainDefs", StringComparison.Ordinal))
+                .SelectMany(file => XDocument.Load(file).Root.Elements("TerrainDef"))
+                .ToList();
+
+            var def = terrains.Single(t => t.Element("defName")?.Value == terrain);
+            while (def.Element(element) == null && def.Attribute("ParentName") is { } parent)
+            {
+                def = terrains.Single(t => t.Attribute("Name")?.Value == parent.Value);
+            }
+            return def.Element(element)?.Value;
         }
 
         private static IEnumerable<string> GameDefFiles()

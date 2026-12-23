@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Xunit;
@@ -75,6 +76,26 @@ namespace NoSwimmingHere.Tests
         {
             string version = XDocument.Load(Path.Combine(Root, "About", "About.xml")).Root.Element("modVersion")?.Value;
             Assert.Contains($"## {version}", File.ReadAllLines(Path.Combine(Root, "CHANGELOG.md")));
+        }
+
+        [Fact]
+        public void The_mod_list_and_the_Workshop_page_open_with_the_same_words()
+        {
+            string modList = XDocument.Load(Path.Combine(Root, "About", "About.xml")).Root.Element("description").Value;
+            // The Workshop page starts with a heading, and marks up some words, such as [b]No swimming[/b].
+            string workshop = File.ReadAllLines(Path.Combine(Root, "Workshop", "Description.bbcode"))[1];
+
+            Assert.Equal(modList.Split('\n')[0].Trim(), Regex.Replace(workshop, @"\[/?\w+\]", "").Trim());
+        }
+
+        /// <summary>Steam shows a real PNG as a still picture, and refuses previews of 1 MB or more.</summary>
+        [Fact]
+        public void The_preview_is_a_GIF_that_Steam_accepts()
+        {
+            byte[] preview = File.ReadAllBytes(Path.Combine(Root, "About", "Preview.png"));
+
+            Assert.Equal("GIF89a", Encoding.ASCII.GetString(preview, 0, 6));
+            Assert.InRange(preview.Length, 1, 1_000_000);
         }
 
         [Theory]

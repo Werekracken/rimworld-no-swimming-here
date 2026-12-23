@@ -11,9 +11,8 @@ using System.Reflection.PortableExecutable;
 namespace NoSwimmingHere.Tests
 {
     /// <summary>
-    /// Reads RimWorld's compiled code (Assembly-CSharp.dll) without loading or running it: the
-    /// fields of a type, and for each method the methods it calls (in order), the strings it uses,
-    /// and its float constants.
+    /// Reads RimWorld's compiled code (Assembly-CSharp.dll) without loading or running it: for each
+    /// method, the methods it calls (in order) and its float constants.
     /// </summary>
     internal sealed class GameCode : IDisposable
     {
@@ -36,23 +35,7 @@ namespace NoSwimmingHere.Tests
 
         public void Dispose() => pe.Dispose();
 
-        public sealed record Method(string Name, List<string> Calls, List<string> Strings, List<float> FloatConstants);
-
-        public IEnumerable<string> FieldNames(string typeFullName)
-        {
-            var type = md.GetTypeDefinition(FindType(typeFullName));
-            return type.GetFields().Select(h => md.GetString(md.GetFieldDefinition(h).Name));
-        }
-
-        /// <summary>Strings used by the methods of a type with this name (all overloads).</summary>
-        public List<string> StringsIn(string typeFullName, string methodName)
-        {
-            var type = md.GetTypeDefinition(FindType(typeFullName));
-            return type.GetMethods()
-                .Where(h => md.GetString(md.GetMethodDefinition(h).Name) == methodName)
-                .SelectMany(h => Read(h).Strings)
-                .ToList();
-        }
+        public sealed record Method(List<string> Calls, List<float> FloatConstants);
 
         /// <summary>Every method of a type and of the types nested in it (lambdas, iterators).</summary>
         public List<Method> MethodsInTypeAndNested(string typeFullName)
@@ -98,7 +81,7 @@ namespace NoSwimmingHere.Tests
         private Method Read(MethodDefinitionHandle handle)
         {
             var def = md.GetMethodDefinition(handle);
-            var result = new Method(md.GetString(def.Name), new List<string>(), new List<string>(), new List<float>());
+            var result = new Method(new List<string>(), new List<float>());
             if (def.RelativeVirtualAddress == 0)
             {
                 return result;
@@ -115,9 +98,6 @@ namespace NoSwimmingHere.Tests
                 {
                     case OperandType.InlineMethod:
                         result.Calls.Add(MethodName(MetadataTokens.EntityHandle(BitConverter.ToInt32(il, i))));
-                        break;
-                    case OperandType.InlineString:
-                        result.Strings.Add(md.GetUserString(MetadataTokens.UserStringHandle(BitConverter.ToInt32(il, i) & 0xFFFFFF)));
                         break;
                     case OperandType.ShortInlineR:
                         result.FloatConstants.Add(BitConverter.ToSingle(il, i));
@@ -174,10 +154,8 @@ namespace NoSwimmingHere.Tests
                     return md.GetString(md.GetTypeReference((TypeReferenceHandle)handle).Name);
                 case HandleKind.TypeDefinition:
                     return md.GetString(md.GetTypeDefinition((TypeDefinitionHandle)handle).Name);
-                case HandleKind.TypeSpecification:
-                    // A generic type, such as List<Thing>. Its name isn't needed here.
-                    return "?";
                 default:
+                    // Mostly generic types, such as List<Thing>. Their names aren't needed here.
                     return "?";
             }
         }
