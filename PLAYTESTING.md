@@ -60,64 +60,16 @@ The mod writes nothing to the log when all is well. A yellow `[No Swimming Here]
 
 ## 5. What to check
 
-Note anything that feels off, plus any red errors in the log.
+Watch for red errors in the log while you go through these.
 
-**The tool**
-- [ ] **Architect → Orders** has a **No swimming** tool at the end: a duck with a red cross. Its tooltip makes sense.
-- [ ] With the tool in hand, the duck and cross follow the cursor. Over water, the text beside it says "Disallow swimming" or "Allow swimming". Over land, there's no text.
-- [ ] Clicking land says "Must click on water." and changes nothing. So does clicking undiscovered (black) map.
-- [ ] Clicking a big ocean or lake doesn't freeze the game noticeably.
-
-**Each kind of water.** For each, click once: the whole body turns red. Click again: the red goes, and the parts colonists can swim in turn yellow.
-- [ ] Lake
-- [ ] River
-- [ ] Ocean
-- [ ] Marsh
-- [ ] Hot spring
-- [ ] Where a river meets the ocean, only the one you click changes.
-- [ ] Where a lake touches a marsh, both change together. With **Shift** held, the text names the terrain ("Disallow swimming (marsh only)") and only the marsh changes.
-- [ ] After marking a lake and marsh together, Shift-clicking the marsh allows swimming in just the marsh.
-- [ ] A river with a bridge over it is marked on both sides of the bridge.
-
-**The highlight**
-- [ ] On a marshy map, mark every pool the tool shows in yellow near a colonist. **Swim now** then never sends them to a small pool you missed.
-- [ ] The red is easy to see on every kind of water, and you can still see the water through it.
-- [ ] With nothing marked, picking up the tool turns every pool colonists can swim in yellow, including the small ones on a marshy map. Deep water has no tint.
-- [ ] Red and yellow are easy to tell apart, and yellow is easy to see on marsh.
-- [ ] It shows only while the tool is in use, and goes away when you right-click or press Esc.
-
-**Where colonists swim**
-- [ ] With nothing marked, colonists swim as usual.
-- [ ] **A marked lake closest, an unmarked one further away:** colonists walk past the marked lake and swim in the other one. This is the most important check.
-- [ ] Two bodies of different kinds side by side (lake and ocean, or a Shift-marked marsh beside a lake), one marked: colonists swim only in the unmarked one, and don't stray over the edge.
-- [ ] All water marked: **Swim now** says there's no allowed water, and over a day or two colonists choose other recreation without standing around or logging errors.
-- [ ] Allow swimming again: colonists swim there again.
-- [ ] An allowed area (Schedule tab) that leaves out the only unmarked water: colonists with that area don't swim.
-
-**Already swimming**
-- [ ] Mark the water while a colonist is swimming in it: they stop straight away and do something else. Try it paused too.
-- [ ] Mark water while a colonist is still walking to it for a swim: they turn to something else.
-- [ ] Mark one lake while a colonist swims in another: they carry on.
-
-**Everything else in marked water**
-- [ ] A fishing zone in marked water still works, and you can still make a new one there.
-- [ ] Colonists still walk through marked water when it's on their way, haul things out of it, and build bridges over it.
-- [ ] A drafted colonist can be sent into marked water.
-
-**Save and load**
-- [ ] Mark some water, save, and load: the same water is red when you pick up the tool, and colonists still avoid it.
-- [ ] Restart RimWorld and load: the same.
-- [ ] Two maps (a second colony or a caravan camp): marking water on one doesn't change the other.
-- [ ] Adding the mod to an existing save works, with no errors.
-
-**Changing water**
-- [ ] Mark a lake, then use **Set terrain (rect)** to turn part of it into soil and then back into `WaterShallow`: that part is still marked.
-- [ ] Add new water beside a marked lake: it isn't red. Clicking the new water marks it along with the lake.
-- [ ] Mark a lake, then cool the map below freezing until it ices over, and thaw it: it's still marked.
-
-**Only if you use them**
-- [ ] Don't Swim in Marsh: both mods load without errors, and colonists avoid both the marsh and your marked water.
-- [ ] A mod that adds new water terrain: its water can be marked too.
+- [ ] **Marking:** click a lake, a river, and a marsh with the **No swimming** tool (**Architect → Orders**). Each turns red, and turns back when you click it again.
+- [ ] **Shift:** where a marsh touches a lake, Shift-clicking the marsh changes only the marsh.
+- [ ] **Ctrl:** Ctrl-clicking a lake turns all other water on the map red. Ctrl-clicking it again clears all the red.
+- [ ] **Colors:** the blue (can swim) and red (can't) are easy to see on water and marsh, and easy to tell apart.
+- [ ] **Colonists obey:** with the closest water marked, **Swim now** sends them to other water. With all water marked, it says there's none.
+- [ ] **Already swimming:** marking the water a colonist is swimming in makes them stop.
+- [ ] **Only swimming changes:** colonists still fish in marked water and walk through it.
+- [ ] **Saving:** save and load. The same water is still marked.
 
 ## Iterating
 

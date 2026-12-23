@@ -11,7 +11,8 @@ A RimWorld 1.7 mod that lets you choose where colonists swim for recreation. Pic
 
 - **One click, the whole body.** The tool covers all connected water of the same kind, however big. The text beside the cursor says what a click would do: **Disallow swimming** or **Allow swimming**.
 - **Hold Shift for just one kind of terrain.** Shift-clicking a marsh beside a lake covers the marsh and leaves the lake alone.
-- **See it while you use it.** While the tool is in use, water where swimming is disallowed is tinted red, and water where colonists can swim is tinted yellow. Unmarked water with no tint is water nobody swims in, such as deep water. Even a one-cell pool can be part of a swim if there's more water within about 3 cells, because colonists hop between pools.
+- **Hold Ctrl to swim only here.** Ctrl-clicking allows swimming in that body and disallows it in all other water on the map, including water you haven't discovered yet. That's quicker than clicking lots of tiny pools. To allow more places, click them as usual. Ctrl-click the only allowed body to allow swimming everywhere again.
+- **See it while you use it.** While the tool is in use, water where swimming is disallowed is tinted red, and water where colonists can swim is tinted blue. Unmarked water with no tint is water nobody swims in, such as deep water. Even a one-cell pool can be part of a swim if there's more water within about 3 cells, because colonists hop between pools.
 - **Colonists go elsewhere.** A colonist who wants a swim goes to the closest water where it's allowed. If there isn't any, they pick other recreation.
 - **Only swimming for recreation changes.** Fishing, hauling, building, and walking through the water work as normal, and so do animals. A colonist on the way to a swim may wade through disallowed water, and RimWorld shows them swimming while they do.
 - **Anyone already swimming there gets out.** When you disallow swimming, pawns who are swimming in that water, or are on their way there, stop and find something else to do. They keep the recreation they've gained.
@@ -65,7 +66,7 @@ Source/NoSwimmingHere/           C# project
   Designator_NoSwimming.cs       The tool: clicking, cursor text, icon
   WaterFinder.cs                 Finds the whole body of water at a cell
   NoSwimMap.cs                   Remembers the marked cells of a map, and saves them
-  NoSwimHighlight.cs             The red and yellow tint
+  NoSwimHighlight.cs             The red and blue tint
   JoyGiver_GoSwimmingWhereAllowed.cs  Odyssey's swimming recreation, minus marked water
   SwimRoutePlanner.cs            Plans a swim around marked water (no RimWorld code)
   Swimmers.cs                    Stops pawns who are already swimming

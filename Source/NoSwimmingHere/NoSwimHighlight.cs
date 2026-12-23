@@ -4,15 +4,15 @@ using Verse;
 namespace NoSwimmingHere
 {
     /// <summary>
-    /// Tints water while the tool is in use: red where swimming is disallowed, and yellow where
-    /// colonists can swim. The yellow is much lighter than the red, so people with color blindness
-    /// can tell them apart.
+    /// Tints water while the tool is in use: red where swimming is disallowed, and blue where
+    /// colonists can swim. Red and blue stay distinct with red-green color blindness. The blue is
+    /// stronger than any of the game's water, so it shows up on it.
     /// </summary>
     public class NoSwimHighlight : ICellBoolGiver
     {
         private static readonly Color Disallowed = new(1f, 0.25f, 0.2f);
-        private static readonly Color Swimmable = new(1f, 0.9f, 0.2f);
-        private const float Opacity = 0.45f;
+        private static readonly Color Swimmable = new(0.05f, 0.3f, 1f);
+        private const float Opacity = 0.55f;
 
         private readonly NoSwimMap noSwim;
         private CellBoolDrawer drawer;

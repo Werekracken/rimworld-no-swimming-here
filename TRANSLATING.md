@@ -29,6 +29,6 @@ Text in braces, such as `{0}` and `{1}`, is filled in by RimWorld with text that
 
 ## Checking your translation
 
-In RimWorld, switch to your language, hover over the **No swimming** tool in the Orders menu, then use it on some water, with and without Shift.
+In RimWorld, switch to your language, hover over the **No swimming** tool in the Orders menu, then use it on some water, with and without Shift and Ctrl.
 
 If you have the .NET SDK, `dotnet test Tests/NoSwimmingHere.Tests` checks every translation for keys that don't exist in English, arguments RimWorld can't fill in, missing number arguments, and folder names RimWorld won't recognize.

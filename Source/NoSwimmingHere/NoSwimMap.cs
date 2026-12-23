@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Verse;
 
 namespace NoSwimmingHere
@@ -37,6 +38,32 @@ namespace NoSwimmingHere
                 cells[c] = disallowed;
             }
             highlight.Refresh();
+        }
+
+        /// <summary>Allows swimming in this water, and disallows it in all other water on the map.</summary>
+        public void AllowOnly(List<IntVec3> water)
+        {
+            foreach (IntVec3 c in map.AllCells)
+            {
+                if (WaterFinder.WaterAt(map, c) != null)
+                {
+                    cells[c] = true;
+                }
+            }
+            SetDisallowed(water, false);
+        }
+
+        public void AllowEverywhere()
+        {
+            cells.Clear();
+            highlight.Refresh();
+        }
+
+        /// <summary>Whether this is the only water on the map where swimming is allowed.</summary>
+        public bool IsOnlyAllowed(List<IntVec3> water)
+        {
+            return !water.Any(IsDisallowed)
+                && map.AllCells.Count(c => !IsDisallowed(c) && WaterFinder.WaterAt(map, c) != null) == water.Count;
         }
 
         public override void MapComponentUpdate()
