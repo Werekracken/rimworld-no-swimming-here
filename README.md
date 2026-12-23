@@ -12,8 +12,9 @@ A RimWorld 1.7 mod that lets you choose where colonists swim for recreation. Pic
 - **One click, the whole body.** The tool covers all connected water of the same kind, however big. The text beside the cursor says what a click would do: **Disallow swimming** or **Allow swimming**.
 - **Hold Shift for just one kind of terrain.** Shift-clicking a marsh beside a lake covers the marsh and leaves the lake alone.
 - **Hold Ctrl to swim only here.** Ctrl-clicking allows swimming in that body and disallows it in all other water on the map, including water you haven't discovered yet. That's quicker than clicking lots of tiny pools. To allow more places, click them as usual. Ctrl-click the only allowed body to allow swimming everywhere again.
-- **See it while you use it.** While the tool is in use, water where swimming is disallowed is tinted red, and all other water is tinted blue. That includes deep water: colonists can't swim there in the normal game, but if another mod makes it passable, the same marks apply. Even a one-cell pool can be part of a swim if there's more water within about 3 cells, because colonists hop between pools.
+- **See it while you use it.** While the tool is in use, water where swimming is disallowed is tinted red, and all other water is tinted blue. Even a one-cell pool can be part of a swim if there's more water within about 3 cells, because colonists hop between pools.
 - **Colonists go elsewhere.** A colonist who wants a swim goes to the closest water where it's allowed. If there isn't any, they pick other recreation.
+- **Deep water is still too deep.** RimWorld doesn't normally let colonists swim in deep water, and this mod doesn't change that, even where deep water is marked as allowed (blue). The marks only matter there if another mod makes deep water passable.
 - **Only swimming for recreation changes.** Fishing, hauling, building, and walking through the water work as normal, and so do animals. A colonist on the way to a swim may wade through disallowed water, and RimWorld shows them swimming while they do.
 - **Anyone already swimming there gets out.** When you disallow swimming, pawns who are swimming in that water, or are on their way there, stop and find something else to do. They keep the recreation they've gained.
 - **It applies to everyone on the map** who swims for recreation, including guests.
@@ -48,12 +49,13 @@ All player-facing text can be translated, and translations are welcome. The [TRA
 
 ## AI disclosure
 
-No Swimming Here was built with agentic AI coding (Claude Code) by a software engineer. I set the design and requirements, steered the work in small, reviewed steps, rejected what didn't fit, and playtested and tuned every change in-game. The AI wrote much of the code and documentation under that direction. The mod contains no AI-generated art or audio: its images are RimWorld's own art.
+No Swimming Here was built with agentic AI coding (Claude Code) by a software engineer. I set the design and requirements, steered the work in small, reviewed steps, rejected what didn't fit, and playtested and tuned every change in-game. The AI wrote much of the code and documentation under that direction. The mod contains no AI-generated art or audio: its images are RimWorld's own art and screenshots of the mod.
 
 ## Layout
 
 ```
 About/About.xml                  Mod metadata
+About/Preview.png                The Workshop preview: an animated GIF under the name RimWorld uploads
 CHANGELOG.md                     What changed in each release
 PLAYTESTING.md                   How to build the mod and test it in RimWorld
 TRANSLATING.md                   How to translate the mod
@@ -112,11 +114,9 @@ GitHub CI runs the same checks on every pull request, except building the mod it
 
 The published mod is `About/`, `1.7/`, `Languages/`, `Patches/`, and `LICENSE`. RimWorld's Workshop uploader uploads everything in the mod's folder, so upload from the folder that `Tools/LinkMod.ps1` sets up (see [PLAYTESTING.md](PLAYTESTING.md)), which holds only those. Never upload the whole repository: when you build, `Source/NoSwimmingHere/obj/` holds build metadata with local file paths.
 
-Before the first upload, add a preview image as `About/Preview.png`. There isn't one yet.
-
 The first upload writes `About/PublishedFileId.txt`. Commit it: it ties future uploads to the same Workshop page.
 
-RimWorld uploads the preview, but not the page text. On the Workshop page, paste `Workshop/Description.bbcode` into the description. Update it whenever the README changes, so they stay in step.
+RimWorld uploads `About/Preview.png` as the Workshop preview, but not the page text. The preview is really a GIF: Steam keeps GIFs animated but shows PNGs as still JPEGs. RimWorld 1.7 can't read GIFs, so its own mod list can't show the preview, the same trade-off other mods with animated covers make. On the Workshop page, paste `Workshop/Description.bbcode` into the description. Update it whenever the README changes, so they stay in step.
 
 For each release, bump `<modVersion>` in `About/About.xml` and add the release's notes to [CHANGELOG.md](CHANGELOG.md). RimWorld's uploader only sends an automatic change note, so after uploading, replace it with the release's notes on the Workshop page's **Change Notes** tab.
 
