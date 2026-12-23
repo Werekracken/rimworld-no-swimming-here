@@ -5,9 +5,9 @@ namespace NoSwimmingHere
 {
     /// <summary>
     /// Tints water while the tool is in use: red where swimming is disallowed, and blue where it's
-    /// allowed. That includes deep water, which nobody swims in, so that every click shows. Red and
-    /// blue stay distinct with red-green color blindness, and the blue is strong enough to show up
-    /// on water.
+    /// allowed. That includes deep water, so that every click shows. Nobody can swim there unless
+    /// another mod makes it passable. Red and blue stay distinct with red-green color blindness,
+    /// and the blue is strong enough to show up on water.
     /// </summary>
     public class NoSwimHighlight : ICellBoolGiver
     {
