@@ -1,6 +1,6 @@
 # Translating No Swimming Here
 
-All of the mod's player-facing text can be translated. Only log messages stay in English, as they do in RimWorld itself. English is the source language: any text a translation leaves out is shown in English, so a partial translation still works.
+All of the mod's player-facing text can be translated. Only log messages and the development mode action stay in English, as they do in RimWorld itself. English is the source language: any text a translation leaves out is shown in English, so a partial translation still works.
 
 ## Two ways to share a translation
 

@@ -3,10 +3,15 @@ using Verse;
 
 namespace NoSwimmingHere
 {
-    /// <summary>Tints the water where swimming is disallowed, while the tool is in use.</summary>
+    /// <summary>
+    /// Tints water while the tool is in use: red where swimming is disallowed, and yellow where
+    /// colonists can swim. The yellow is much lighter than the red, so people with color blindness
+    /// can tell them apart.
+    /// </summary>
     public class NoSwimHighlight : ICellBoolGiver
     {
-        private static readonly Color Tint = new(1f, 0.25f, 0.2f);
+        private static readonly Color Disallowed = new(1f, 0.25f, 0.2f);
+        private static readonly Color Swimmable = new(1f, 0.9f, 0.2f);
         private const float Opacity = 0.45f;
 
         private readonly NoSwimMap noSwim;
@@ -17,17 +22,26 @@ namespace NoSwimmingHere
             this.noSwim = noSwim;
         }
 
-        public Color Color => Tint;
+        // Each cell has its own color, which the game multiplies by this one.
+        public Color Color => Color.white;
 
-        /// <summary>Leaves out marked cells that are dry right now, and ones the player hasn't discovered.</summary>
+        /// <summary>
+        /// Leaves out marked cells that are dry right now, unmarked water nobody can swim in, such
+        /// as deep water, and anything the player hasn't discovered.
+        /// </summary>
         public bool GetCellBool(int index)
         {
             Map map = noSwim.map;
             IntVec3 c = map.cellIndices.IndexToCell(index);
-            return noSwim.IsDisallowed(c) && !c.Fogged(map) && WaterFinder.WaterAt(map, c) != null;
+            return noSwim.IsDisallowed(c)
+                ? !c.Fogged(map) && WaterFinder.WaterAt(map, c) != null
+                : WaterFinder.IsSwimmable(map, c);
         }
 
-        public Color GetCellExtraColor(int index) => Color.white;
+        public Color GetCellExtraColor(int index)
+        {
+            return noSwim.IsDisallowed(noSwim.map.cellIndices.IndexToCell(index)) ? Disallowed : Swimmable;
+        }
 
         /// <summary>Shows the highlight this frame.</summary>
         public void Show()

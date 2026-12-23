@@ -3,7 +3,7 @@
 
   <!-- The tool in the Orders menu. -->
   <NSH_ToolLabel>No swimming</NSH_ToolLabel>
-  <NSH_ToolDesc>Click a lake, river, or other body of water to stop colonists swimming there for recreation. Click it again to allow swimming. This affects all connected water of the same kind.\n\nHold Shift to affect only the kind of terrain you click, such as just the marsh beside a lake.\n\nWater where swimming is disallowed is shown in red while this tool is in use. Colonists can still fish, haul, and walk there.</NSH_ToolDesc>
+  <NSH_ToolDesc>Click a lake, river, or other body of water to stop colonists swimming there for recreation. Click it again to allow swimming. This affects all connected water of the same kind.\n\nHold Shift to affect only the kind of terrain you click, such as just the marsh beside a lake.\n\nWhile this tool is in use, water where swimming is disallowed is shown in red, and water where colonists can swim is shown in yellow. Colonists can still fish, haul, and walk there.</NSH_ToolDesc>
 
   <!-- Shown when the player clicks something that isn't water. -->
   <NSH_MustClickWater>Must click on water.</NSH_MustClickWater>

@@ -48,12 +48,14 @@ The mod writes nothing to the log when all is well. A yellow `[No Swimming Here]
 ## 4. Set up a test map
 
 1. Start a **new colony** on a warm tile with water, or load a save of one. It must be at least 10 °C outside, or nobody swims.
-2. To make water where you need it, open **Debug actions**, search for "terrain", choose **Set terrain (rect)**, pick a terrain, and drag. Useful ones: `WaterShallow` (a lake), `Marsh`, `WaterMovingShallow` (a river), `WaterOceanShallow`, and `HotSpring`. Make each at least 6×6: a swim doesn't fit in a puddle.
-3. To send a colonist swimming right away: **Debug actions → Try joy giver**, click the colonist, and choose **GoSwimming**. It runs the same search the colonist would, so it's the quickest way to see where they'd choose to swim. Repeat it a few times, because the spot is random. "Failed to give job" means they found nowhere to swim, or they're tired, hungry, or too cold.
-   - Set the colonist's **Schedule** to **Anything** or **Recreation** first, and make sure their recreation isn't already full. Otherwise they stop as soon as they get to the water.
+2. To make water where you need it, open **Debug actions**, search for "terrain", choose **Set terrain (rect)**, pick a terrain, and drag. Useful ones: `WaterShallow` (a lake), `Marsh`, `WaterMovingShallow` (a river), `WaterOceanShallow`, and `HotSpring`. Make each at least 6×6: a swim doesn't fit in a lone puddle.
+3. To send a colonist swimming right away: open **Debug actions**, search for **Swim now** (under "No Swimming Here"), and click the colonist. Repeat it a few times, because the spot is random.
+   - It runs the same search the colonist would, so it shows where they'd choose to swim, and never picks marked water. First it fills their food and rest and sets their recreation low. It undrafts them, and ignores their schedule.
+   - If they can't swim, a message says why. It can't get around cold (below 10 °C outside), toxic fallout and the like, or having no allowed water nearby.
    - To keep the action handy, pin it: click the pin beside it in the debug actions list, then turn on the **dev palette** from the debug toolbar.
-   - Don't use the **Swim at** debug action for this. It sends them exactly where you click, marked or not.
-   - Check the ordinary way at least once too: in the **Schedule** tab, set a colonist to **Recreation** all day and speed up time. Swimming is only one of the choices, so it's quickest with no other recreation around.
+   - RimWorld's own **Try joy giver → GoSwimming** also works, but says only "Failed to give job" when the colonist is hungry or tired. The **Lost Tribe** scenario starts everyone starving, so there it fails for all of them until they've eaten.
+   - Don't use RimWorld's **Swim at** debug action for this. It sends them exactly where you click, marked or not.
+   - Check the ordinary way at least once too: in the **Schedule** tab, set a fed and rested colonist to **Recreation** all day and speed up time. Swimming is only one of the choices, so it's quickest with no other recreation around.
    - The colonist's info panel says "going swimming" while they do it.
 
 ## 5. What to check
@@ -66,7 +68,7 @@ Note anything that feels off, plus any red errors in the log.
 - [ ] Clicking land says "Must click on water." and changes nothing. So does clicking undiscovered (black) map.
 - [ ] Clicking a big ocean or lake doesn't freeze the game noticeably.
 
-**Each kind of water.** For each, click once: the whole body turns red. Click again: all the red goes.
+**Each kind of water.** For each, click once: the whole body turns red. Click again: the red goes, and the parts colonists can swim in turn yellow.
 - [ ] Lake
 - [ ] River
 - [ ] Ocean
@@ -78,14 +80,17 @@ Note anything that feels off, plus any red errors in the log.
 - [ ] A river with a bridge over it is marked on both sides of the bridge.
 
 **The highlight**
+- [ ] On a marshy map, mark every pool the tool shows in yellow near a colonist. **Swim now** then never sends them to a small pool you missed.
 - [ ] The red is easy to see on every kind of water, and you can still see the water through it.
+- [ ] With nothing marked, picking up the tool turns every pool colonists can swim in yellow, including the small ones on a marshy map. Deep water has no tint.
+- [ ] Red and yellow are easy to tell apart, and yellow is easy to see on marsh.
 - [ ] It shows only while the tool is in use, and goes away when you right-click or press Esc.
 
 **Where colonists swim**
 - [ ] With nothing marked, colonists swim as usual.
 - [ ] **A marked lake closest, an unmarked one further away:** colonists walk past the marked lake and swim in the other one. This is the most important check.
 - [ ] Two bodies of different kinds side by side (lake and ocean, or a Shift-marked marsh beside a lake), one marked: colonists swim only in the unmarked one, and don't stray over the edge.
-- [ ] All water marked: **Try joy giver** says "Failed to give job", and over a day or two colonists choose other recreation without standing around or logging errors.
+- [ ] All water marked: **Swim now** says there's no allowed water, and over a day or two colonists choose other recreation without standing around or logging errors.
 - [ ] Allow swimming again: colonists swim there again.
 - [ ] An allowed area (Schedule tab) that leaves out the only unmarked water: colonists with that area don't swim.
 

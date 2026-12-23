@@ -81,15 +81,9 @@ namespace NoSwimmingHere
         private static bool CanSwimAt(IntVec3 c, Pawn pawn, NoSwimMap noSwim)
         {
             Map map = pawn.Map;
-            if (!c.InBounds(map) || noSwim.IsDisallowed(c))
-            {
-                return false;
-            }
-            TerrainDef terrain = c.GetTerrain(map);
-            return terrain.IsWater
-                && terrain.toxicBuildupFactor == 0f
-                && c.Standable(map)
-                && !c.Fogged(map)
+            return c.InBounds(map)
+                && !noSwim.IsDisallowed(c)
+                && WaterFinder.IsSwimmable(map, c)
                 && !PawnUtility.KnownDangerAt(c, map, pawn);
         }
 
