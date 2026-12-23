@@ -50,6 +50,8 @@ The mod writes nothing to the log when all is well. A yellow `[No Swimming Here]
 1. Start a **new colony** on a warm tile with water, or load a save of one. It must be at least 10 °C outside, or nobody swims.
 2. To make water where you need it, open **Debug actions**, search for "terrain", choose **Set terrain (rect)**, pick a terrain, and drag. Useful ones: `WaterShallow` (a lake), `Marsh`, `WaterMovingShallow` (a river), `WaterOceanShallow`, and `HotSpring`. Make each at least 6×6: a swim doesn't fit in a puddle.
 3. To send a colonist swimming right away: **Debug actions → Try joy giver**, click the colonist, and choose **GoSwimming**. It runs the same search the colonist would, so it's the quickest way to see where they'd choose to swim. Repeat it a few times, because the spot is random. "Failed to give job" means they found nowhere to swim, or they're tired, hungry, or too cold.
+   - Set the colonist's **Schedule** to **Anything** or **Recreation** first, and make sure their recreation isn't already full. Otherwise they stop as soon as they get to the water.
+   - To keep the action handy, pin it: click the pin beside it in the debug actions list, then turn on the **dev palette** from the debug toolbar.
    - Don't use the **Swim at** debug action for this. It sends them exactly where you click, marked or not.
    - Check the ordinary way at least once too: in the **Schedule** tab, set a colonist to **Recreation** all day and speed up time. Swimming is only one of the choices, so it's quickest with no other recreation around.
    - The colonist's info panel says "going swimming" while they do it.
