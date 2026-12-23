@@ -11,7 +11,7 @@
   <modIconPath>Things/Pawn/Animal/Duck/SwimmingDuckMale_east</modIconPath>
   <description>Ever wished that you could easily control where your pawns swim without the tedium of setting up an allowed zone? Choose the No swimming tool in the Orders menu and click any body of water to stop colonists swimming there for recreation. Click it again to allow it.
 
-One click covers the whole lake, river, ocean, marsh, or hot spring. Hold Shift to cover only the kind of terrain you click, such as just the marsh beside a lake. Hold Ctrl to allow swimming only in the water you click, and nowhere else. While the tool is in use, water where swimming is disallowed is shown in red, and water where colonists can swim is shown in blue.
+One click covers the whole lake, river, ocean, marsh, or hot spring. Hold Shift to cover only the kind of terrain you click, such as just the marsh beside a lake. Hold Ctrl to allow swimming only in the water you click, and nowhere else. While the tool is in use, water where swimming is disallowed is shown in red, and water where it's allowed is shown in blue.
 
 Colonists who want a swim go to the closest water where it's allowed. They still fish, haul, and walk through the rest as normal.
 

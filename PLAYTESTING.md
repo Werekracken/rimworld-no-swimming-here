@@ -65,7 +65,7 @@ Watch for red errors in the log while you go through these.
 - [ ] **Marking:** click a lake, a river, and a marsh with the **No swimming** tool (**Architect → Orders**). Each turns red, and turns back when you click it again.
 - [ ] **Shift:** where a marsh touches a lake, Shift-clicking the marsh changes only the marsh.
 - [ ] **Ctrl:** Ctrl-clicking a lake turns all other water on the map red. Ctrl-clicking it again clears all the red.
-- [ ] **Colors:** the blue (can swim) and red (can't) are easy to see on water and marsh, and easy to tell apart.
+- [ ] **Colors:** all discovered water, deep water included, is either blue (swimming allowed) or red (disallowed). Both are easy to see and to tell apart.
 - [ ] **Colonists obey:** with the closest water marked, **Swim now** sends them to other water. With all water marked, it says there's none.
 - [ ] **Already swimming:** marking the water a colonist is swimming in makes them stop.
 - [ ] **Only swimming changes:** colonists still fish in marked water and walk through it.

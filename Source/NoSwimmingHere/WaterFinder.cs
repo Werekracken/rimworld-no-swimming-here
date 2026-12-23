@@ -3,7 +3,7 @@ using Verse;
 
 namespace NoSwimmingHere
 {
-    /// <summary>Finds water, the parts of it that can be swum in, and all the cells of a body of water.</summary>
+    /// <summary>Finds water, and all the cells of the body of water that a cell belongs to.</summary>
     public static class WaterFinder
     {
         /// <summary>
@@ -24,16 +24,6 @@ namespace NoSwimmingHere
                 }
             }
             return IsWater(terrain) ? terrain : null;
-        }
-
-        /// <summary>
-        /// Whether Odyssey lets anyone swim for recreation at a cell, which must be on the map.
-        /// Not in deep, toxic, frozen, bridged, or undiscovered water.
-        /// </summary>
-        public static bool IsSwimmable(Map map, IntVec3 c)
-        {
-            TerrainDef terrain = c.GetTerrain(map);
-            return terrain.IsWater && terrain.toxicBuildupFactor == 0f && c.Standable(map) && !c.Fogged(map);
         }
 
         /// <summary>
