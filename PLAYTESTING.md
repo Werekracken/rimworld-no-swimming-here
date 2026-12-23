@@ -67,6 +67,7 @@ Watch for red errors in the log while you go through these.
 - [ ] **Ctrl:** Ctrl-clicking a lake turns all other water on the map red. Ctrl-clicking it again clears all the red.
 - [ ] **Colors:** all discovered water, deep water included, is either blue (swimming allowed) or red (disallowed). Both are easy to see and to tell apart.
 - [ ] **Colonists obey:** with the closest water marked, **Swim now** sends them to other water. With all water marked, it says there's none.
+- [ ] **Guests (with Hospitality):** with the closest water marked, **Swim now** sends a guest to other water, and marking the water they're swimming in makes them stop.
 - [ ] **Already swimming:** marking the water a colonist is swimming in makes them stop.
 - [ ] **Only swimming changes:** colonists still fish in marked water and walk through it.
 - [ ] **Saving:** save and load. The same water is still marked.

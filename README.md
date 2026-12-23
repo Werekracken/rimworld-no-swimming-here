@@ -1,6 +1,6 @@
 # No Swimming Here
 
-A RimWorld 1.7 mod that lets you choose where colonists swim for recreation. Pick the **No swimming** tool in the Orders menu and click any body of water: the whole lake, river, ocean, marsh, or hot spring is off limits for swimming. Click it again to allow it.
+A RimWorld 1.7 mod that lets you choose where pawns swim for recreation. Pick the **No swimming** tool in the Orders menu and click any body of water: the whole lake, river, ocean, marsh, or hot spring is off limits for swimming. Click it again to allow it.
 
 ## Requirements
 
@@ -17,7 +17,7 @@ A RimWorld 1.7 mod that lets you choose where colonists swim for recreation. Pic
 - **Deep water is still too deep.** RimWorld doesn't normally let colonists swim in deep water, and this mod doesn't change that, even where deep water is marked as allowed (blue). The marks only matter there if another mod makes deep water passable.
 - **Only swimming for recreation changes.** Fishing, hauling, building, and walking through the water work as normal, and so do animals. A colonist on the way to a swim may wade through disallowed water, and RimWorld shows them swimming while they do.
 - **Anyone already swimming there gets out.** When you disallow swimming, pawns who are swimming in that water, or are on their way there, stop and find something else to do. They keep the recreation they've gained.
-- **It applies to everyone on the map** who swims for recreation, including guests.
+- **It applies to everyone on the map** who swims for recreation: colonists, slaves, and guests from the Hospitality mod. RimWorld's own visitors don't swim for recreation.
 - **It's saved with each map.**
 
 ### What counts as one body of water
@@ -38,6 +38,7 @@ Bridged and frozen water still belongs to its body. A marked cell stays marked i
 ## Compatibility
 
 - **No Harmony needed.** The mod swaps Odyssey's swimming recreation for its own version. On a map where nothing is marked, Odyssey's own code runs unchanged.
+- **Hospitality:** its guests choose recreation the same way colonists do, so they stay out of disallowed water too.
 - **Mods that change where colonists swim**, such as Don't Swim in Marsh: designed to work together, because Odyssey's own route planner still runs first and their changes to it count. This hasn't been tested in-game.
 - **Mods that replace the swimming recreation itself:** only the last one loaded takes effect. If that isn't this mod, it logs a warning. Load No Swimming Here after the other mod.
 - **Water from other mods:** works for any terrain RimWorld treats as water.
