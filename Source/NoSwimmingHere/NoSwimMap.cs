@@ -15,18 +15,17 @@ namespace NoSwimmingHere
     public class NoSwimMap : MapComponent
     {
         private BoolGrid cells;
-        private readonly NoSwimHighlight highlight;
 
         public NoSwimMap(Map map) : base(map)
         {
             cells = new BoolGrid(map);
-            highlight = new NoSwimHighlight(this);
+            Highlight = new NoSwimHighlight(this);
         }
 
         /// <summary>Whether swimming is disallowed anywhere on the map.</summary>
         public bool Any => cells.TrueCount > 0;
 
-        public NoSwimHighlight Highlight => highlight;
+        public NoSwimHighlight Highlight { get; }
 
         /// <summary>Whether swimming is disallowed at a cell, which must be on the map.</summary>
         public bool IsDisallowed(IntVec3 c) => cells[c];
@@ -37,7 +36,7 @@ namespace NoSwimmingHere
             {
                 cells[c] = disallowed;
             }
-            highlight.Refresh();
+            Highlight.Refresh();
         }
 
         /// <summary>Allows swimming in this water, and disallows it in all other water on the map.</summary>
@@ -56,19 +55,23 @@ namespace NoSwimmingHere
         public void AllowEverywhere()
         {
             cells.Clear();
-            highlight.Refresh();
+            Highlight.Refresh();
         }
 
-        /// <summary>Whether this is the only water on the map where swimming is allowed.</summary>
+        /// <summary>
+        /// Whether swimming is allowed in this water and disallowed in all other water on the map.
+        /// Not if nothing is disallowed, even if this is the only water there is.
+        /// </summary>
         public bool IsOnlyAllowed(List<IntVec3> water)
         {
-            return !water.Any(IsDisallowed)
+            return Any
+                && !water.Any(IsDisallowed)
                 && map.AllCells.Count(c => !IsDisallowed(c) && WaterFinder.WaterAt(map, c) != null) == water.Count;
         }
 
         public override void MapComponentUpdate()
         {
-            highlight.Update();
+            Highlight.Update();
         }
 
         public override void ExposeData()

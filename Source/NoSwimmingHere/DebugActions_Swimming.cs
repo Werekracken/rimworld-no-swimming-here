@@ -7,7 +7,7 @@ using Verse.Sound;
 namespace NoSwimmingHere
 {
     /// <summary>
-    /// A development mode action for testing where colonists swim. Its text isn't translated, the
+    /// A development mode action for testing where pawns swim. Its text isn't translated, the
     /// same as RimWorld's own debug actions.
     /// </summary>
     public static class DebugActions_Swimming
@@ -17,6 +17,9 @@ namespace NoSwimmingHere
 
         // Low enough that the swim doesn't end early because the pawn has had enough recreation.
         private const float RecreationBeforeSwim = 0.3f;
+
+        // Odyssey's own limit, only used to explain a failure.
+        private const float MinOutdoorTemperature = 10f;
 
         /// <summary>
         /// Sends a pawn swimming wherever they'd choose to go themselves. It first deals with the
@@ -69,10 +72,14 @@ namespace NoSwimmingHere
 
         private static string WhyNot(Map map)
         {
+            float temperature = map.mapTemperature.OutdoorTemp;
+            if (temperature < MinOutdoorTemperature)
+            {
+                return $"it's {temperature.ToStringTemperature()} outside, and they want at least {MinOutdoorTemperature.ToStringTemperature()}.";
+            }
             return JoyGiver_GoSwimming.HappyToSwimOutsideOnMap(map)
                 ? "no allowed water that's big enough, close enough, and in their allowed area."
-                : $"it's too cold outside ({map.mapTemperature.OutdoorTemp.ToStringTemperature()}, and they want {10f.ToStringTemperature()}), "
-                    + "or something like toxic fallout is keeping them in. No water indoors would do either.";
+                : "something outside, such as toxic fallout, is keeping them in.";
         }
 
         private static void Reject(string message) => Messages.Message(message, MessageTypeDefOf.RejectInput, historical: false);
