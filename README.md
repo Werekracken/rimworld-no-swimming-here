@@ -2,6 +2,8 @@
 
 A RimWorld 1.7 mod that lets you choose where pawns swim for recreation. Pick the **No swimming** tool in the Orders menu and click any body of water: the whole lake, river, ocean, marsh, or hot spring is off limits for swimming. Click it again to allow it.
 
+**[Get it on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3861759438)**
+
 ## Requirements
 
 - RimWorld 1.7
